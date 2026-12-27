@@ -1,7 +1,16 @@
 # EverAfter backend (Java 25, Spring Boot 4, MySQL)
 
+AUTHER
+NAME    : s.karthik
+CONTACT : 9159421460
+EMAIL   : s.karthik10cse@gmail.com
+SKILLS  : java full stack Application devolopment
+
+
+
 ## Folders (src/main/java/com/everafter/backend)
 config (Security, CORS), controller, service, repository, entity, dto
+
 
 ## Run
 1. Start MySQL. Database `event_demo` is created if missing.
