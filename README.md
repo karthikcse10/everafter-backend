@@ -4,7 +4,7 @@ AUTHER
 NAME    : s.karthik
 CONTACT : 9159421460
 EMAIL   : s.karthik10cse@gmail.com
-SKILLS  : java full stack Application devolopment
+SKILLS  : java full stack devolopment
 
 
 
