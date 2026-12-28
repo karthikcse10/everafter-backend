@@ -64,4 +64,24 @@ public class AccountService {
   }
   private ResponseStatusException taken() { return new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered"); }
   private ResponseStatusException bad() { return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid login"); }
+
+  public Staff getStaff(Long id) {
+    return staff.findById(id)
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Staff not found"));
+  }
+
+  public Staff updateStaff(Long id, Staff body) {
+    Staff existing = getStaff(id);
+    if (body.name != null) existing.name = body.name;
+    if (body.email != null) existing.email = body.email;
+    if (body.password != null && !body.password.isBlank()) {
+      existing.password = hash(body.password);
+    }
+    return staff.save(existing);
+  }
+
+  public void deleteStaff(Long id) {
+    Staff existing = getStaff(id);
+    staff.delete(existing);
+  }
 }
