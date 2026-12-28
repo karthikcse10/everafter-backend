@@ -8,12 +8,19 @@ RUN mvn dependency:go-offline -B
 COPY src ./src
 RUN mvn clean package -DskipTests
 
-# Stage 2: Lightweight runtime image with Java 25 JRE
+# Stage 2: Lightweight & secure runtime image with Java 25 JRE
 FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
+
+# Non-root user for better container security
+RUN addgroup -S spring && adduser -S spring -G spring
+USER spring:spring
 
 COPY --from=build /app/target/everafter-backend-1.0.0.jar app.jar
 
 EXPOSE 8181
 
-ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-8181} -jar app.jar"]
+ENV PORT=8181 \
+    JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom"
+
+ENTRYPOINT ["sh", "-c", "exec java ${JAVA_OPTS} -Dserver.port=${PORT:-8181} -jar app.jar"]
