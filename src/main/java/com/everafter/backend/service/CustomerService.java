@@ -19,8 +19,8 @@ public class CustomerService {
   private final ObjectMapper mapper;
   CustomerService(CustomerRepository c, CustomerBookingRepository b, ObjectMapper m) { customers = c; bookings = b; mapper = m; }
 
-  public static String norm(String email) { return email.trim().toLowerCase(); }
-  private CustomerDto dto(String email) { return new CustomerDto(email, bookings.findByCustomerEmailOrderById(email)); }
+  public static String norm(String email) { return email == null ? "" : email.trim().toLowerCase(); }
+  private CustomerDto dto(String email) { String n = norm(email); return new CustomerDto(n, bookings.findByCustomerEmailOrderById(n)); }
 
   public List<CustomerDto> all() { return customers.findAll().stream().map(c -> dto(c.email)).toList(); }
   public CustomerDto get(String email) {
@@ -46,7 +46,7 @@ public class CustomerService {
     return dto(b.customerEmail);
   }
   private CustomerBooking owned(String email, Long id) {
-    return bookings.findById(id).filter(b -> b.customerEmail.equals(norm(email)))
+    return bookings.findById(id).filter(b -> norm(b.customerEmail).equals(norm(email)))
         .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found"));
   }
   public CustomerDto update(String email, Long id, Map<String, Object> changes) {

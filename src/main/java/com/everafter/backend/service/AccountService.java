@@ -73,7 +73,7 @@ public class AccountService {
   public Staff updateStaff(Long id, Staff body) {
     Staff existing = getStaff(id);
     if (body.name != null) existing.name = body.name;
-    if (body.email != null) existing.email = body.email;
+    if (body.email != null) existing.email = CustomerService.norm(body.email);
     if (body.password != null && !body.password.isBlank()) {
       existing.password = hash(body.password);
     }
